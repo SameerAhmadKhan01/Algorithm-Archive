@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include<algorithm>
 
 using namespace std;
  
@@ -22,6 +23,32 @@ void InsertInplace(int A[], int n){
     }
     A[i] = temp;
 }
+
+
+int Delete(int A[], int n) {
+    int deletedVal = A[0];
+    A[0] = A[n - 1];
+    n--;
+
+    int i = 0;
+    int j = 2 * i + 1;
+
+    while (j < n) {
+        if (j + 1 < n && A[j + 1] > A[j]) {
+            j++;
+        }
+        if (A[i] < A[j]) {
+            swap(A[i], A[j]);
+            i = j;
+            j = 2 * i + 1;
+        } else {
+            break;
+        }
+    }
+    A[n] = deletedVal;
+    return deletedVal;
+}
+
  
 void CreateHeap(vector<int>& vec, int A[], int n){
     for (int i=0; i<n; i++){
@@ -61,7 +88,5 @@ int main() {
     cout << "Inplace Insert" << endl;
     createHeap(b, sizeof(b)/sizeof(b[0]));
     Print(b, sizeof(b)/sizeof(b[0]), 'b');
- 
- 
     return 0;
 }
