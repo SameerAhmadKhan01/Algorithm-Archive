@@ -15,19 +15,15 @@ cat << 'EOF' > .gitignore
 *.class
 *.exe
 
-# Extensionless binaries (macOS compiled executables)
+# Ignore extensionless binaries, keep folders and files with extensions
 *
 !*.*
 !*/
 
-# Keep your source code
-!*.cpp
-!*.c
-!*.java
-!*.py
-!.gitignore
-
-# Python caches
-__pycache__/
-*.pyc
+# Re-ignore macOS dot-prefixed files caught by !*.*
+.DS_Store
+._*
 EOF
+
+find . -name ".DS_Store" -delete
+git status
