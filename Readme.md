@@ -15,7 +15,7 @@ This repository is a curated archive documenting my journey through computer sci
 
 ### 📂 Repository Structure
 ```text
-.
+
 ├── 📁 1. ProgrammingConcepts  # C/C++ & STL Foundations
 ├── 📁 2. Recursion            # Logic & Stack Frame Analysis
 ├── 📁 3. Array ADT            # Custom implementations of Array types
@@ -23,9 +23,12 @@ This repository is a curated archive documenting my journey through computer sci
 ├── 📁 5. Matrices             # 2D Data Representation
 ├── 📁 6. LinkedList           # Singly, Doubly, and Circular
 ├── 📁 7. Stack                # LIFO implementation
-├── 📁 8. Queue                # (Upcoming) FIFO, Circular & Priority
-├── 📁 9. Trees                # (Upcoming) Binary Trees, BST, Heaps
-├── 📁 Simple_Problems         # Warm-up logic and LeetCode Easy
+├── 📁 8. Queue                # FIFO , Circular , DEqueue
+├── 📁 9. Trees                # BST , AVL Trees 
+├── 📁 10. Heap                #heapsort , heapify , insertion and deletion
+├── 📁 11. Sorting Techniques  #coming soon
+├── 📁 12. Hashing             #coming soon
+├── 📁 13. Graph               #coming soon
 └── 📁 Algorithms              # (Phase II) Design Patterns & Sorting
 ```
 
