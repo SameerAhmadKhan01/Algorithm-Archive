@@ -55,6 +55,26 @@ public:
         }
     }
 
+    // heapify using recursion
+    // void heapify(int arr[] , int size , int i){
+    //     int lar = i;
+    //     int left = 2 * i;
+    //     int right = 2 * i + 1;
+
+    //     if(left < size && arr[left] > arr[lar]){
+    //         lar = i;
+    //     }
+        
+    //     if(right < size && arr[right] > arr[lar]){
+    //         lar = right;
+    //     }
+
+    //     if(lar != i){
+    //         std::swap(arr[lar],arr[i]);
+    //         heapify(arr,size,lar);
+    //     }
+    // }
+
     void print() {
         for (int i = 1; i <= size; i++)
             std::cout << arr[i] << "\t";
@@ -62,20 +82,56 @@ public:
     }
 };
 
-int main() {
-    Heap h;
-    h.Insert(70);
-    h.Insert(55);
-    h.Insert(30);
-    h.Insert(20);
-    h.Insert(60);
-    h.Insert(50);
-    h.Insert(40);
-    std::cout<<"Complete Max Heap"<<std::endl;
-    h.print();
-    std::cout<<std::endl;
+// takes logn time
+void heapify(int arr[] , int size , int i){
+        int lar = i;
+        int left = 2 * i;
+        int right = 2 * i + 1;
 
-    h.Delete();
-    h.print();
+        if(left <= size && arr[left] > arr[lar]){
+            lar = left;
+        }
+        
+        if(right <= size && arr[right] > arr[lar]){
+            lar = right;
+        }
+
+        if(lar != i){
+            std::swap(arr[lar],arr[i]);
+            heapify(arr,size,lar);
+        }
+}
+
+int main() {
+    // Heap h;
+    // h.Insert(70);
+    // h.Insert(55);
+    // h.Insert(30);
+    // h.Insert(20);
+    // h.Insert(60);
+    // h.Insert(50);
+    // h.Insert(40);
+    // std::cout<<"Complete Max Heap"<<std::endl;
+    // h.print();
+    // std::cout<<std::endl;
+
+    // h.Delete();
+    // h.print();
+    // std::cout<<std::endl;
+
+
+    //using heapify
+
+    int arr[] = {-1,54,53,56,55};
+    int n = 5;
+    for(int i = n/2 ; i>0 ; i--){
+        heapify(arr,n,i);
+    }
+
+    for(int i = 1 ; i <=n ; i++){
+        std::cout<<arr[i]<<"\t";
+    }
     std::cout<<std::endl;
+    
+    return 0;
 }
