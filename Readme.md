@@ -29,7 +29,7 @@ This repository is a curated archive documenting my journey through computer sci
 ├── 📁 11. Sorting Techniques  #coming soon
 ├── 📁 12. Hashing             #coming soon
 ├── 📁 13. Graph               #coming soon
-└── 📁 Algorithms              # (Phase II) Design Patterns & Sorting
+└── 📁 Algorithms              # (Phase II) Design Patterns 
 ```
 
 > [🤝 Support & Contribution]
