@@ -102,6 +102,22 @@ void heapify(int arr[] , int size , int i){
         }
 }
 
+// s1. build heap  ; s2. swap and heapify
+void heapsort(int arr[] , int n){
+    int size = n;
+    //builheap
+    for(int i = size/2 ; i > 0 ; i--){
+        heapify(arr,size,i);
+    }
+
+    //sort
+    while(size > 1){
+        std::swap(arr[size] , arr[1]);
+        size--;
+        heapify(arr,n,1);
+    }
+}
+
 int main() {
     // Heap h;
     // h.Insert(70);
@@ -124,10 +140,12 @@ int main() {
 
     int arr[] = {-1,54,53,56,55};
     int n = 5;
-    for(int i = n/2 ; i>0 ; i--){
-        heapify(arr,n,i);
-    }
+    //building heap
+    // for(int i = n/2 ; i>0 ; i--){
+    //     heapify(arr,n,i);
+    // }
 
+    heapsort(arr,n);
     for(int i = 1 ; i <=n ; i++){
         std::cout<<arr[i]<<"\t";
     }
