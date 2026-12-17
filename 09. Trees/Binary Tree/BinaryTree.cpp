@@ -1,83 +1,115 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "Queue.h"
+#include <iostream>
+#include "Queue.hpp"
+using namespace std;
 
-struct Node *root = NULL;
-
-void Treecreate()
+class Tree
 {
-    struct Node *p, *t;
-    int x;
-    struct Queue q;
-    create(&q, 100);
+private:
+    Node *root;
 
-    printf("Enter root value : ");
-    scanf("%d", &x);
-    root = (struct Node *)malloc(sizeof(struct Node));
-    root->data = x;
-    root->lchild = root->rchild = NULL;
-    enqueue(&q, root);
-
-    while (!isEmpty(q))
+    void Preorder(Node *p)
     {
-        p = dequeue(&q);
-        printf("Enter Left Child of %d : ", p->data);
-        scanf("%d", &x);
-        if (x != -1)
+        if (p)
         {
-            t = (struct Node *)malloc(sizeof(struct Node));
-            t->data = x;
-            t->lchild = t->rchild = NULL;
-            p->lchild = t;
-            enqueue(&q, t);
-        }
-        printf("Enter Right Child of %d : ", p->data);
-        scanf("%d", &x);
-        if (x != -1)
-        {
-            t = (struct Node *)malloc(sizeof(struct Node));
-            t->data = x;
-            t->lchild = t->rchild = NULL;
-            p->rchild = t;
-            enqueue(&q, t);
+            cout << p->data << " ";
+            Preorder(p->lchild);
+            Preorder(p->rchild);
         }
     }
-}
 
-void preorder(struct Node *p)
-{
-    if (p)
+    void Inorder(Node *p)
     {
-        printf("%d\t", p->data);
-        preorder(p->lchild);
-        preorder(p->rchild);
+        if (p)
+        {
+            Inorder(p->lchild);
+            cout << p->data << " ";
+            Inorder(p->rchild);
+        }
     }
-}
 
-void Inorder(struct Node *p)
-{
-    if (p)
+    void Postorder(Node *p)
     {
-        Inorder(p->lchild);
-        printf("%d ", p->data);
-        Inorder(p->rchild);
+        if (p)
+        {
+            Postorder(p->lchild);
+            Postorder(p->rchild);
+            cout << p->data << " ";
+        }
     }
-}
-void Postorder(struct Node *p)
-{
-    if (p)
+
+    void DestroyTree(Node *p)
     {
-        Postorder(p->lchild);
-        Postorder(p->rchild);
-        printf("%d ", p->data);
+        if (p)
+        {
+            DestroyTree(p->lchild);
+            DestroyTree(p->rchild);
+            delete p;
+        }
     }
-}
+
+public:
+    Tree() { root = NULL; }
+    ~Tree() { DestroyTree(root); }
+
+    void CreateTree()
+    {
+        Node *p, *t;
+        int x;
+        Queue q(100);
+
+        cout << "Enter root value : ";
+        cin >> x;
+        root = new Node;
+        root->data = x;
+        root->lchild = root->rchild = NULL;
+        q.Enqueue(root);
+
+        while (!q.isEmpty())
+        {
+            p = q.Dequeue();
+
+            cout << "Enter Left Child of " << p->data << " : ";
+            cin >> x;
+            if (x != -1)
+            {
+                t = new Node;
+                t->data = x;
+                t->lchild = t->rchild = NULL;
+                p->lchild = t;
+                q.Enqueue(t);
+            }
+
+            cout << "Enter Right Child of " << p->data << " : ";
+            cin >> x;
+            if (x != -1)
+            {
+                t = new Node;
+                t->data = x;
+                t->lchild = t->rchild = NULL;
+                p->rchild = t;
+                q.Enqueue(t);
+            }
+        }
+    }
+
+    void Preorder() { Preorder(root); cout << endl; }
+    void Inorder() { Inorder(root); cout << endl; }
+    void Postorder() { Postorder(root); cout << endl; }
+};
 
 int main()
 {
-    Treecreate();
+    Tree t;
+    t.CreateTree();
 
-    preorder(root);
+    cout << "Preorder : ";
+    t.Preorder();
+
+    cout << "Inorder : ";
+    t.Inorder();
+
+    cout << "Postorder : ";
+    t.Postorder();
 
     return 0;
 }
