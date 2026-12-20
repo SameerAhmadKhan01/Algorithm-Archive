@@ -1,4 +1,5 @@
 #include <iostream>
+#include<stack>
 #include <algorithm>
 using namespace std;
 
@@ -9,6 +10,29 @@ void DFS(int vtx, int A[][8], int n, bool visited[8]) {
         for (int v = 1; v <= n; v++) {
             if (!visited[v] && A[vtx][v] == 1) {
                 DFS(v, A, n, visited);
+            }
+        }
+    }
+}
+
+//Iterative version of DFS
+void DFS(int start, int A[][8], int n) {
+    bool visited[8] = {false};
+    stack<int> s;
+    s.push(start);
+
+    while (!s.empty()) {
+        int u = s.top();
+        s.pop();
+
+        if (!visited[u]) {
+            cout << u << ", " << flush;
+            visited[u] = true;
+
+            for (int v = n; v >= 1; v--) {
+                if (A[u][v] == 1 && !visited[v]) {
+                    s.push(v);
+                }
             }
         }
     }
@@ -33,7 +57,7 @@ int main() {
     fill(begin(visited), end(visited), false);
 
     cout << "\nVertex: 4 -> " << flush;
-    DFS(4, A, 7, visited);
+    DFS(4,A,7);
     cout << endl;
 
     return 0;
