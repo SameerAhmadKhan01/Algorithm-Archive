@@ -12,10 +12,10 @@ int BinarySearch(int A[] , int key , int low , int high){
     }
 
     if(key < A[mid]){
-        BinarySearch(A,key,low,mid-1);
+        return BinarySearch(A,key,low,mid-1);
     }
     else{
-        BinarySearch(A,key,mid+1,high);
+       return  BinarySearch(A,key,mid+1,high);
     }
     
     return -1; //if none is found
